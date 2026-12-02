@@ -1,0 +1,1158 @@
+/* =========================================
+   1. GOOGLE FONTS
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
+
+/* =========================================
+   2. GENERAL SETTINGS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'DM Sans', sans-serif;
+    background: #c9e8f5;
+    transition: background 1.5s ease;
+}
+
+
+/* =========================================
+   3. SKY
+========================================= */
+
+.sky {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    background: linear-gradient(
+        to bottom,
+        #8ecde8,
+        #d9eff5 65%,
+        #f8e6d9
+    );
+    transition: background 1.5s ease;
+}
+
+.sun {
+    position: absolute;
+    top: 14%;
+    right: 15%;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #fff3bd;
+    box-shadow: 0 0 55px rgba(255, 239, 174, 0.8);
+    transition: all 1.5s ease;
+}
+
+.moon {
+    position: absolute;
+    top: 14%;
+    right: 15%;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #f7f1dc;
+    box-shadow: 0 0 40px rgba(255, 255, 230, 0.4);
+    opacity: 0;
+    transition: all 1.5s ease;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 8px white;
+    animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+
+/* =========================================
+   4. CLOUDS
+========================================= */
+
+.cloud {
+    position: absolute;
+    width: 130px;
+    height: 42px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.65);
+    filter: blur(1px);
+    animation: cloudFloat 35s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 55px;
+    height: 55px;
+    top: -23px;
+    left: 20px;
+}
+
+.cloud::after {
+    width: 70px;
+    height: 65px;
+    top: -30px;
+    right: 15px;
+}
+
+.cloud-one {
+    top: 25%;
+    left: -150px;
+}
+
+.cloud-two {
+    top: 42%;
+    left: -300px;
+    transform: scale(0.7);
+    animation-delay: -15s;
+}
+
+@keyframes cloudFloat {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(120vw);
+    }
+}
+
+
+/* =========================================
+   5. NAVIGATION BAR
+========================================= */
+
+.garden-navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 50px);
+    max-width: 1050px;
+    padding: 13px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 30px rgba(80, 120, 130, 0.12);
+    z-index: 100;
+}
+
+.nav-title {
+    color: #628b78;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    white-space: nowrap;
+}
+
+.nav-title span {
+    color: #d98ba8;
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-controls button,
+.home-button {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 25px;
+    background: transparent;
+    color: #648575;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.nav-controls button:hover,
+.home-button:hover,
+.nav-controls button.active {
+    background: #e6f2e9;
+    color: #52745f;
+}
+
+.home-button {
+    background: #dcece0;
+}
+
+
+/* =========================================
+   6. MAIN CONTENT
+========================================= */
+
+.garden-container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding-top: 140px;
+}
+
+.garden-heading {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.garden-subtitle {
+    margin-bottom: 15px;
+    color: #668d7a;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.garden-heading h1 {
+    margin-bottom: 15px;
+    color: #527765;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 400;
+}
+
+.garden-description {
+    max-width: 480px;
+    margin: 0 auto;
+    color: #668575;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   7. FLOWER FIELD
+========================================= */
+
+.flower-field {
+    position: relative;
+    width: 100%;
+    height: 440px;
+    margin-top: 20px;
+    overflow: hidden;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(140, 190, 130, 0.15) 25%,
+        #91bc82 65%,
+        #729f69 100%
+    );
+}
+
+.grass-layer {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 90%, rgba(65, 120, 65, 0.35), transparent 45%),
+        radial-gradient(ellipse at 80% 85%, rgba(65, 120, 65, 0.3), transparent 45%);
+}
+
+
+/* =========================================
+   8. FLOWERS LAYER
+========================================= */
+
+.flowers-layer {
+    position: absolute;
+    inset: 0;
+}
+
+.field-flower {
+    position: absolute;
+    bottom: var(--bottom);
+    left: var(--left);
+    width: var(--flower-size);
+    height: var(--flower-size);
+    animation: flowerSway var(--sway-duration) ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+    transform-origin: bottom center;
+    filter: saturate(1.05);
+}
+
+.flower-head {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.field-petal {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 13px;
+    height: 18px;
+    margin-left: -6.5px;
+    border-radius: 50%;
+    background: var(--petal-color);
+    transform-origin: center 15px;
+    box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.45);
+}
+
+.field-center {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #f7d77c;
+    z-index: 2;
+}
+
+
+/* DAISIES */
+
+.flower-head.daisy .field-petal {
+    border-radius: 50%;
+}
+
+
+/* TULIPS */
+
+.flower-head.tulip .field-petal {
+    width: 15px;
+    height: 21px;
+    margin-left: -7.5px;
+    border-radius: 65% 65% 35% 35%;
+    transform-origin: center bottom;
+}
+
+.flower-head.tulip .field-center {
+    top: 12px;
+    width: 7px;
+    height: 7px;
+}
+
+
+/* WILDFLOWERS */
+
+.flower-head.wildflower .field-petal {
+    width: 10px;
+    height: 15px;
+    margin-left: -5px;
+    border-radius: 70% 70% 45% 45%;
+}
+
+
+/* STEMS */
+
+.field-stem {
+    position: absolute;
+    top: 21px;
+    left: 50%;
+    width: 3px;
+    height: calc(var(--flower-size) - 20px);
+    transform: translateX(-50%);
+    border-radius: 5px;
+    background: #467d4d;
+    z-index: 1;
+}
+
+
+/* LEAVES */
+
+.field-leaf {
+    position: absolute;
+    top: 45px;
+    width: 17px;
+    height: 9px;
+    background: #5c995c;
+    border-radius: 100% 0 100% 0;
+    z-index: 1;
+}
+
+.left-leaf {
+    left: calc(50% - 15px);
+    transform: rotate(25deg);
+}
+
+.right-leaf {
+    left: calc(50% + 1px);
+    transform: rotate(75deg) scaleX(-1);
+}
+
+
+/* FLOWER DEPTH */
+
+.field-flower:nth-child(-n+40) {
+    filter: blur(0.3px) saturate(0.85);
+}
+
+.field-flower:nth-child(n+76) .field-petal {
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 0.5),
+        0 1px 3px rgba(70, 100, 65, 0.12);
+}
+
+
+@keyframes flowerSway {
+    from {
+        transform: rotate(-4deg);
+    }
+
+    to {
+        transform: rotate(4deg);
+    }
+}
+
+
+/* =========================================
+   9. BUTTERFLIES
+========================================= */
+
+.butterflies-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.garden-butterfly {
+    position: absolute;
+    width: 24px;
+    height: 20px;
+    left: var(--left);
+    top: var(--top);
+    font-size: 23px;
+    animation: butterflyDrift var(--duration) ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+}
+
+@keyframes butterflyDrift {
+    from {
+        transform: translate(0, 0) rotate(-10deg);
+    }
+
+    to {
+        transform: translate(45px, -35px) rotate(10deg);
+    }
+}
+
+
+/* =========================================
+   10. FIREFLIES
+========================================= */
+
+.fireflies-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 1.5s ease, visibility 1.5s ease;
+}
+
+.firefly {
+    position: absolute;
+    left: var(--left);
+    top: var(--top);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #eaff9b;
+    box-shadow:
+        0 0 5px #eaff9b,
+        0 0 12px #d8ff75,
+        0 0 22px rgba(216, 255, 117, 0.8);
+    animation:
+        fireflyFloat var(--duration) ease-in-out infinite alternate,
+        fireflyGlow 2s ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+}
+
+@keyframes fireflyFloat {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(var(--move-x), var(--move-y));
+    }
+}
+
+@keyframes fireflyGlow {
+    from {
+        opacity: 0.25;
+        box-shadow:
+            0 0 3px #eaff9b,
+            0 0 7px #d8ff75;
+    }
+
+    to {
+        opacity: 1;
+        box-shadow:
+            0 0 8px #eaff9b,
+            0 0 18px #d8ff75,
+            0 0 28px rgba(216, 255, 117, 0.8);
+    }
+}
+
+
+/* SHOW FIREFLIES ONLY AT NIGHT */
+
+body.night-mode .fireflies-layer {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================================
+   11. GARDEN FOOTER
+========================================= */
+
+.garden-footer {
+    position: relative;
+    padding: 25px 15px 35px;
+    text-align: center;
+    color: #527765;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+}
+
+
+/* =========================================
+   12. NIGHT MODE
+========================================= */
+
+body.night-mode .sky {
+    background: linear-gradient(to bottom, #101a35, #29385a 75%, #46516a);
+}
+
+body.night-mode .sun {
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+body.night-mode .moon {
+    opacity: 1;
+}
+
+body.night-mode .stars {
+    opacity: 1;
+}
+
+body.night-mode .flower-field {
+    background: linear-gradient(to bottom, transparent, #263c38 30%, #172d29);
+}
+
+body.night-mode .grass-layer {
+    opacity: 0.4;
+}
+
+body.night-mode .garden-heading h1,
+body.night-mode .garden-subtitle,
+body.night-mode .garden-description,
+body.night-mode .garden-footer {
+    color: #e1dce9;
+}
+
+body.night-mode .garden-navbar {
+    background: rgba(28, 35, 58, 0.8);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.night-mode .nav-title,
+body.night-mode .nav-controls button,
+body.night-mode .home-button {
+    color: #e4ddec;
+}
+
+body.night-mode .nav-controls button.active,
+body.night-mode .nav-controls button:hover,
+body.night-mode .home-button {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================================
+   13. SUNSET MODE
+========================================= */
+
+body.sunset-mode .sky {
+    background: linear-gradient(to bottom, #d68c9b, #f5b58e 60%, #f8d4a5);
+}
+
+body.sunset-mode .sun {
+    top: 45%;
+    background: #ffe0a0;
+    box-shadow: 0 0 65px rgba(255, 195, 120, 0.7);
+}
+
+body.sunset-mode .flower-field {
+    background: linear-gradient(to bottom, transparent, #a77e69 35%, #765b4d);
+}
+
+body.sunset-mode .garden-heading h1,
+body.sunset-mode .garden-subtitle,
+body.sunset-mode .garden-description,
+body.sunset-mode .garden-footer {
+    color: #754f56;
+}
+
+
+/* =========================================
+   14. MOONLIGHT GLOW FLOWERS
+========================================= */
+
+/* Soft glow around flower petals */
+
+body.night-mode .field-petal {
+    box-shadow:
+        inset 0 1px 5px rgba(255, 255, 255, 0.65),
+        0 0 6px rgba(230, 230, 255, 0.45),
+        0 0 13px rgba(190, 205, 255, 0.25);
+
+    transition: box-shadow 1.5s ease;
+}
+
+/* Gentle illumination around flower centers */
+
+body.night-mode .field-center {
+    box-shadow:
+        0 0 6px rgba(255, 230, 160, 0.9),
+        0 0 14px rgba(255, 220, 130, 0.6),
+        0 0 22px rgba(255, 220, 130, 0.3);
+}
+
+/* Soft moonlight highlight on stems */
+
+body.night-mode .field-stem {
+    background: #6c9271;
+    box-shadow: 0 0 5px rgba(170, 220, 180, 0.2);
+}
+
+/* Gentle highlight on leaves */
+
+body.night-mode .field-leaf {
+    background: #79a87d;
+    box-shadow: 0 0 7px rgba(160, 220, 170, 0.25);
+}
+
+/* Slowly glowing flowers */
+
+body.night-mode .field-flower {
+    animation:
+        flowerSway var(--sway-duration) ease-in-out infinite alternate,
+        moonlightPulse 4s ease-in-out infinite alternate;
+
+    animation-delay: var(--delay), var(--delay);
+}
+
+@keyframes moonlightPulse {
+    from {
+        filter: brightness(0.9);
+    }
+
+    to {
+        filter: brightness(1.18);
+    }
+}
+
+
+/* =========================================
+   15. SHOOTING STARS
+========================================= */
+
+.shooting-stars-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.shooting-star {
+    position: absolute;
+    top: var(--top);
+    left: var(--left);
+    width: 120px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.9),
+        #ffffff
+    );
+
+    border-radius: 50%;
+    transform: rotate(-35deg);
+    transform-origin: right;
+    opacity: 0;
+
+    animation: shootingStar var(--duration) ease-out forwards;
+    animation-delay: var(--delay);
+}
+
+@keyframes shootingStar {
+
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-35deg);
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-300px, 180px) rotate(-35deg);
+    }
+
+}
+
+body.night-mode .shooting-stars-layer {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================================
+   16. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 750px) {
+
+    .garden-navbar {
+        top: 10px;
+        width: calc(100% - 20px);
+        padding: 12px;
+        border-radius: 20px;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-controls {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .nav-controls button,
+    .home-button {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .garden-container {
+        padding-top: 160px;
+    }
+
+    .garden-heading h1 {
+        font-size: 34px;
+    }
+
+    .flower-field {
+        height: 360px;
+    }
+
+}
+
+
+
+
+/* =========================================
+   15. GENTLE NIGHTTIME BREEZE
+========================================= */
+
+/* Flowers sway more slowly at night */
+body.night-mode .field-flower {
+    --sway-duration: 9s;
+    animation-duration: 9s, 6s;
+    animation-timing-function:
+        ease-in-out,
+        ease-in-out;
+    animation-iteration-count:
+        infinite,
+        infinite;
+    animation-direction:
+        alternate,
+        alternate;
+}
+
+/* Flower stems transition smoothly into night */
+body.night-mode .field-stem {
+    transition: background 2s ease, box-shadow 2s ease;
+}
+
+/* Leaves gently transition into their nighttime colors */
+body.night-mode .field-leaf {
+    transition: background 2s ease, box-shadow 2s ease;
+}
+
+
+/* =========================================
+   16. NIGHTTIME GRASS BREEZE
+========================================= */
+
+/* Grass moves gently at night */
+body.night-mode .grass {
+    animation: nightGrassBreeze 6s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+}
+
+@keyframes nightGrassBreeze {
+    from {
+        transform: skewX(-1deg);
+    }
+
+    to {
+        transform: skewX(1deg);
+    }
+}
+
+/* Grass becomes softer under moonlight */
+body.night-mode .grass {
+    filter: brightness(0.8);
+    transition: filter 2s ease;
+}
+
+
+
+
+
+
+
+
+/* =========================================
+   17. PEACEFUL NIGHTTIME BUTTERFLIES
+========================================= */
+
+body.night-mode .butterfly {
+    animation-duration: 12s;
+    filter: brightness(0.65);
+    opacity: 0.65;
+    transition:
+        filter 2s ease,
+        opacity 2s ease;
+}
+
+/* Restore their normal appearance during daytime */
+body.day-mode .butterfly,
+body.sunset-mode .butterfly {
+    filter: brightness(1);
+    opacity: 1;
+    transition:
+        filter 2s ease,
+        opacity 2s ease;
+}
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   18. GENTLE FLOWER BLOOMING EFFECT
+========================================= */
+
+/* Flowers gradually appear */
+.field-flower {
+    animation:
+        flowerSway var(--sway-duration) ease-in-out infinite alternate,
+        flowerFadeIn 1.5s ease-out var(--bloom-delay, 0s) both;
+}
+
+/* Flower gradually becomes visible */
+@keyframes flowerFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Stems slowly grow upward */
+.field-stem {
+    scale: 1 0;
+    transform-origin: bottom center;
+    animation: stemGrow 1.5s ease-out var(--bloom-delay, 0s) forwards;
+}
+
+@keyframes stemGrow {
+    from {
+        scale: 1 0;
+    }
+
+    to {
+        scale: 1 1;
+    }
+}
+
+/* Flower heads slowly open */
+.flower-head {
+    scale: 0;
+    animation: flowerHeadBloom 1s ease-out calc(var(--bloom-delay, 0s) + 1s) forwards;
+}
+
+@keyframes flowerHeadBloom {
+    from {
+        scale: 0;
+    }
+
+    to {
+        scale: 1;
+    }
+}
+
+/* Petals gently unfold */
+.field-petal {
+    scale: 0.2;
+    animation: petalBloom 0.9s ease-out calc(var(--bloom-delay, 0s) + 1.4s) forwards;
+}
+
+@keyframes petalBloom {
+    from {
+        scale: 0.2;
+    }
+
+    to {
+        scale: 1;
+    }
+}
+
+/* Flower centers appear last */
+.field-center {
+    scale: 0;
+    animation: centerBloom 0.6s ease-out calc(var(--bloom-delay, 0s) + 1.8s) forwards;
+}
+
+@keyframes centerBloom {
+    from {
+        scale: 0;
+    }
+
+    to {
+        scale: 1;
+    }
+}
+
+/* Leaves gradually appear */
+.field-leaf {
+    opacity: 0;
+    animation: leavesAppear 1s ease-out calc(var(--bloom-delay, 0s) + 0.7s) forwards;
+}
+
+@keyframes leavesAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Preserve blooming when Night mode is enabled */
+body.night-mode .field-flower {
+    animation:
+        flowerSway var(--sway-duration) ease-in-out infinite alternate,
+        moonlightPulse 4s ease-in-out infinite alternate,
+        flowerFadeIn 1.5s ease-out var(--bloom-delay, 0s) both;
+}
+
+
+
+
+
+/* =========================================
+   19. INTERACTIVE FLOWER MESSAGES
+========================================= */
+
+.flower-message {
+    position: fixed;
+    left: 50%;
+    bottom: 35px;
+    transform: translate(-50%, 20px);
+
+    width: min(85%, 320px);
+    padding: 18px 22px;
+
+    background: rgba(255, 255, 255, 0.92);
+    color: #5d5363;
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(12px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    z-index: 1000;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.flower-message.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.flower-message::before {
+    content: "✿";
+    display: block;
+    margin-bottom: 5px;
+    font-size: 22px;
+    color: #d88fa8;
+}
+
+body.night-mode .flower-message {
+    background: rgba(35, 39, 57, 0.94);
+    color: #f4eefa;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+
+
+
+
+/* =========================================
+   20. MAGICAL FLOWER SPARKLES
+========================================= */
+
+/* Flower glow when clicked */
+
+.field-flower.flower-glow .flower-head {
+    filter: drop-shadow(0 0 8px rgba(255, 230, 170, 0.9));
+}
+
+/* Sparkle particles */
+
+.flower-sparkle {
+    position: absolute;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #fff5c7;
+
+    box-shadow:
+        0 0 5px #fff5c7,
+        0 0 12px #ffdca0,
+        0 0 18px rgba(255, 220, 160, 0.8);
+
+    pointer-events: none;
+
+    z-index: 20;
+
+    animation: sparkleFloat 1.2s ease-out forwards;
+}
+
+/* Sparkle movement */
+
+@keyframes sparkleFloat {
+
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.3);
+    }
+
+    25% {
+        opacity: 1;
+        transform: translateY(-10px) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-45px) scale(0);
+    }
+
+}
+
+/* Night mode sparkles */
+
+body.night-mode .flower-sparkle {
+    background: #d9e8ff;
+
+    box-shadow:
+        0 0 6px #d9e8ff,
+        0 0 14px #a9c9ff,
+        0 0 20px rgba(169, 201, 255, 0.8);
+}
+
+/* Sunset mode sparkles */
+
+body.sunset-mode .flower-sparkle {
+    background: #ffe0b5;
+
+    box-shadow:
+        0 0 6px #ffe0b5,
+        0 0 14px #ffad80,
+        0 0 20px rgba(255, 173, 128, 0.8);
+}

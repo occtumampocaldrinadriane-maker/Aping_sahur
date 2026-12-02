@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Flower Garden</title>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <!-- GARDEN CSS -->
+    <link rel="stylesheet" href="css/garden.css">
+
+</head>
+
+<body class="day-mode">
+
+    <!-- =====================================
+         SKY AND ATMOSPHERE
+    ====================================== -->
+
+    <div class="sky">
+
+        <!-- SUN -->
+        <div class="sun"></div>
+
+        <!-- MOON -->
+        <div class="moon"></div>
+
+        <!-- STARS -->
+        <div class="stars" id="stars"></div>
+
+        <!-- NIGHT MODE SHOOTING STARS -->
+        <div class="shooting-stars-layer" id="shooting-stars"></div>
+
+        <!-- NIGHT MODE FIREFLIES -->
+        <div class="fireflies-layer" id="fireflies"></div>
+
+        <!-- CLOUDS -->
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+
+    </div>
+
+
+    <!-- =====================================
+         NAVIGATION BAR
+    ====================================== -->
+
+    <nav class="garden-navbar">
+
+        <div class="nav-title">
+            <span>♡</span> Little Garden
+        </div>
+
+        <div class="nav-controls">
+
+            <button id="garden-music-button">
+                ♫ Music
+            </button>
+
+            <button id="day-button" class="active">
+                ☀ Day
+            </button>
+
+            <button id="night-button">
+                ☾ Night
+            </button>
+
+            <button id="sunset-button">
+                🌅 Sunset
+            </button>
+
+            <a href="index.html" class="home-button">
+                ⌂ Home
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================
+         BACKGROUND MUSIC
+    ====================================== -->
+
+    <audio id="garden-music" loop>
+
+        <source src="./assets/music/samplemusic.mp3" type="audio/mpeg">
+
+    </audio>
+
+
+    <!-- =====================================
+         GARDEN INTRODUCTION
+    ====================================== -->
+
+    <main class="garden-container">
+
+        <section class="garden-heading">
+
+            <p class="garden-subtitle">
+                A QUIET LITTLE PLACE
+            </p>
+
+            <h1>Welcome to the Garden</h1>
+
+            <p class="garden-description">
+                Somewhere between the flowers and the breeze,
+                there's a little place to slow down and enjoy the moment.
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             FLOWER FIELD
+        ====================================== -->
+
+        <section class="flower-field" id="flower-field">
+
+            <div class="grass-layer"></div>
+
+            <!-- FLOWERS -->
+            <div class="flowers-layer" id="flowers-layer"></div>
+
+            <!-- BUTTERFLIES -->
+            <div class="butterflies-layer" id="garden-butterflies"></div>
+
+        </section>
+
+
+        <!-- =====================================
+             GARDEN FOOTER
+        ====================================== -->
+
+        <footer class="garden-footer">
+
+            <p>Take your time. Let the little things bloom. ♡</p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- =====================================
+         GARDEN JAVASCRIPT
+    ====================================== -->
+
+    <script src="js/garden.js"></script>
+
+</body>
+
+</html>
