@@ -1,0 +1,1876 @@
+/* =========================================
+   A LITTLE SANCTUARY
+   MAIN STYLESHEET
+========================================= */
+
+
+/* =========================================
+   1. GOOGLE FONTS & GENERAL SETTINGS
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cream: #f5eddf;
+    --warm-cream: #e9d8bf;
+    --wood: #8b6048;
+    --dark-wood: #604333;
+    --brown: #75513e;
+    --amber: #e6ad69;
+    --text: #594638;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: #e8d9c6;
+    overflow-x: hidden;
+}
+
+button,
+a {
+    font: inherit;
+}
+
+
+/* =========================================
+   2. MAIN SANCTUARY
+========================================= */
+
+.sanctuary {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 35px 20px 25px;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   3. ROOM WALL
+========================================= */
+
+.room-wall {
+    position: relative;
+    width: min(100%, 1100px);
+    height: 580px;
+    overflow: hidden;
+    border: 12px solid #9b7459;
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.13),
+            transparent 25%,
+            transparent 75%,
+            rgba(100,65,40,0.08)
+        ),
+        #dfc9ad;
+
+    box-shadow:
+        0 15px 40px rgba(70, 48, 34, 0.16),
+        inset 0 0 50px rgba(120, 80, 45, 0.08);
+}
+
+
+/* =========================================
+   4. WALL DECORATIONS
+========================================= */
+
+.wall-decoration {
+    position: absolute;
+    top: 30px;
+    width: 35px;
+    height: 35px;
+    border: 2px solid rgba(126, 91, 64, 0.22);
+    border-radius: 50%;
+}
+
+.wall-decoration-left {
+    left: 35px;
+}
+
+.wall-decoration-right {
+    right: 35px;
+}
+
+
+/* =========================================
+   5. WINDOW AREA
+========================================= */
+
+.window-area {
+    position: absolute;
+    top: 55px;
+    left: 50%;
+    width: 330px;
+    height: 300px;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.window {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border: 13px solid #815b43;
+    border-radius: 5px 5px 2px 2px;
+    background: #8eb5cb;
+
+    box-shadow:
+        0 8px 20px rgba(63, 43, 31, 0.25),
+        inset 0 0 10px rgba(0,0,0,0.15);
+}
+
+.window-sky {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+
+    background: linear-gradient(
+        to bottom,
+        #8bbbd5,
+        #d8d9c4 75%,
+        #a5b78a
+    );
+
+    transition: background 1.5s ease;
+}
+
+.sun {
+    position: absolute;
+    top: 35px;
+    right: 45px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #ffe5a1;
+
+    box-shadow: 0 0 35px rgba(255, 224, 147, 0.7);
+
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s ease,
+        box-shadow 1.5s ease,
+        top 1.5s ease,
+        right 1.5s ease;
+}
+
+.moon {
+    position: absolute;
+    top: 35px;
+    right: 45px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    opacity: 0;
+    background: #fff0c9;
+
+    box-shadow: 0 0 30px rgba(255, 240, 201, 0.7);
+
+    transition: opacity 1.5s ease;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.stars::before,
+.stars::after {
+    content: "";
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: white;
+
+    box-shadow:
+        45px 35px white,
+        105px 70px white,
+        180px 35px white,
+        230px 90px white,
+        70px 135px white,
+        205px 155px white,
+        140px 115px white;
+}
+
+.stars::after {
+    top: 30px;
+    left: 35px;
+    transform: scale(0.7);
+}
+
+.cloud {
+    position: absolute;
+    width: 90px;
+    height: 25px;
+    border-radius: 50px;
+    background: rgba(255,255,255,0.7);
+    transition: opacity 1.5s ease, background 1.5s ease;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    bottom: 7px;
+    border-radius: 50%;
+    background: inherit;
+}
+
+.cloud::before {
+    left: 15px;
+    width: 35px;
+    height: 35px;
+}
+
+.cloud::after {
+    right: 15px;
+    width: 45px;
+    height: 45px;
+}
+
+.cloud-one {
+    top: 85px;
+    left: 15px;
+}
+
+.cloud-two {
+    top: 145px;
+    right: -30px;
+    transform: scale(0.8);
+}
+
+.cloud-three {
+    top: 30px;
+    left: -45px;
+    transform: scale(0.7);
+}
+
+.distant-hills {
+    position: absolute;
+    bottom: -30px;
+    left: -20px;
+    width: 120%;
+    height: 100px;
+    border-radius: 50% 50% 0 0;
+    background: #829d78;
+    transition: background 1.5s ease;
+}
+
+
+/* =========================================
+   6. WINDOW FRAME
+========================================= */
+
+.window-frame {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.window-divider {
+    position: absolute;
+    background: #815b43;
+}
+
+.window-divider.vertical {
+    top: 0;
+    left: 50%;
+    width: 9px;
+    height: 100%;
+    transform: translateX(-50%);
+}
+
+.window-divider.horizontal {
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 9px;
+    transform: translateY(-50%);
+}
+
+
+/* =========================================
+   7. CURTAINS
+========================================= */
+
+.curtain {
+    position: absolute;
+    top: -5px;
+    width: 48px;
+    height: 310px;
+    z-index: 3;
+
+    background: linear-gradient(
+        90deg,
+        #a96e55,
+        #d19a79,
+        #a96e55
+    );
+
+    box-shadow: 3px 5px 10px rgba(70, 40, 30, 0.15);
+}
+
+.curtain-left {
+    left: -15px;
+    border-radius: 0 0 35% 10%;
+}
+
+.curtain-right {
+    right: -15px;
+    border-radius: 0 0 10% 35%;
+}
+
+
+/* =========================================
+   8. WALL CLOCK
+========================================= */
+
+.wall-clock {
+    position: absolute;
+    top: 80px;
+    right: 65px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #f4e6ce;
+    border: 5px solid #9c7657;
+
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+.clock-face {
+    position: absolute;
+    inset: 7px;
+    border: 1px solid #c3a587;
+    border-radius: 50%;
+}
+
+.clock-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: #76513c;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+/* =========================================
+   9. BOOKSHELF
+========================================= */
+
+.bookshelf {
+    position: absolute;
+    left: 45px;
+    bottom: 135px;
+    width: 190px;
+    height: 190px;
+    z-index: 5;
+
+    background: #986b4c;
+    border: 7px solid #76513b;
+    box-shadow: 5px 7px 12px rgba(55, 35, 25, 0.2);
+}
+
+.shelf-top {
+    position: absolute;
+    top: 75px;
+    left: -7px;
+    width: calc(100% + 14px);
+    height: 9px;
+    background: #684632;
+}
+
+.shelf-books {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 60px;
+}
+
+.book {
+    width: 22px;
+    height: 55px;
+    border-radius: 3px 3px 0 0;
+    box-shadow: inset 3px 0 rgba(255,255,255,0.15);
+}
+
+.book-one {
+    background: #d58c70;
+    height: 48px;
+}
+
+.book-two {
+    background: #e4c48c;
+    height: 57px;
+}
+
+.book-three {
+    background: #728a73;
+    height: 51px;
+}
+
+.book-four {
+    background: #b67c66;
+    height: 60px;
+}
+
+.book-five {
+    background: #d6ad79;
+    height: 45px;
+}
+
+.shelf-decoration {
+    position: absolute;
+    bottom: 12px;
+    left: 20px;
+    display: flex;
+    align-items: flex-end;
+    gap: 35px;
+}
+
+.small-vase {
+    width: 30px;
+    height: 42px;
+    border-radius: 10px 10px 14px 14px;
+    background: #d8bda0;
+}
+
+.small-plant {
+    width: 38px;
+    height: 35px;
+    border-radius: 50% 50% 10% 10%;
+    background: #78936c;
+}
+
+
+/* =========================================
+   10. FIREPLACE
+========================================= */
+
+.fireplace {
+    position: absolute;
+    right: 55px;
+    bottom: 110px;
+    width: 215px;
+    height: 210px;
+    z-index: 5;
+}
+
+.fireplace-top {
+    position: absolute;
+    top: 0;
+    left: -12px;
+    width: calc(100% + 24px);
+    height: 22px;
+    border-radius: 4px;
+    background: #a77a5b;
+
+    box-shadow: 0 5px 8px rgba(50,30,20,0.15);
+}
+
+.fireplace-body {
+    position: absolute;
+    top: 18px;
+    width: 100%;
+    height: 185px;
+    background: #c49b78;
+    border: 9px solid #936b50;
+}
+
+.fireplace-opening {
+    position: absolute;
+    inset: 15px 18px 12px;
+    overflow: hidden;
+    border: 6px solid #684632;
+    border-radius: 45% 45% 0 0;
+    background: #30251f;
+
+    transition: box-shadow 1s ease;
+}
+
+.fireplace-logs {
+    position: absolute;
+    bottom: 15px;
+    left: 18px;
+    width: 105px;
+    height: 13px;
+    border-radius: 10px;
+    background: #70452e;
+    transform: rotate(-8deg);
+}
+
+.fire {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    width: 100px;
+    height: 110px;
+    transform: translateX(-50%);
+}
+
+.flame {
+    position: absolute;
+    bottom: 0;
+    width: 40px;
+    height: 85px;
+    border-radius: 50% 50% 40% 40%;
+
+    background: linear-gradient(
+        to top,
+        #f07832,
+        #ffba57,
+        #fff0a4
+    );
+
+    transform-origin: bottom center;
+    filter: drop-shadow(0 0 10px rgba(255, 143, 44, 0.6));
+    animation: flame-flicker 1s ease-in-out infinite alternate;
+}
+
+.flame-one {
+    left: 8px;
+}
+
+.flame-two {
+    left: 32px;
+    height: 100px;
+    animation-delay: 0.3s;
+}
+
+.flame-three {
+    right: 4px;
+    height: 75px;
+    animation-delay: 0.6s;
+}
+
+@keyframes flame-flicker {
+    from {
+        transform: scaleY(0.9) rotate(-4deg);
+    }
+
+    to {
+        transform: scaleY(1.08) rotate(5deg);
+    }
+}
+
+.embers {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    width: 65px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff9b36;
+    filter: blur(7px);
+    transform: translateX(-50%);
+}
+
+
+/* =========================================
+   11. INDOOR PLANT
+========================================= */
+
+.indoor-plant {
+    position: absolute;
+    left: 270px;
+    bottom: 105px;
+    width: 90px;
+    height: 145px;
+    z-index: 6;
+}
+
+.plant-pot {
+    position: absolute;
+    bottom: 0;
+    left: 19px;
+    width: 55px;
+    height: 50px;
+    border-radius: 5px 5px 18px 18px;
+    background: #b77d60;
+}
+
+.plant-leaves {
+    position: absolute;
+    bottom: 40px;
+    left: 15px;
+    width: 65px;
+    height: 100px;
+}
+
+.plant-leaves span {
+    position: absolute;
+    bottom: 0;
+    left: 30px;
+    width: 22px;
+    height: 65px;
+    border-radius: 100% 0 100% 0;
+    background: #718e68;
+    transform-origin: bottom;
+}
+
+.plant-leaves span:nth-child(1) {
+    transform: rotate(-40deg);
+}
+
+.plant-leaves span:nth-child(2) {
+    transform: rotate(35deg);
+}
+
+.plant-leaves span:nth-child(3) {
+    transform: rotate(-15deg);
+    height: 80px;
+}
+
+.plant-leaves span:nth-child(4) {
+    transform: rotate(65deg);
+}
+
+.plant-leaves span:nth-child(5) {
+    transform: rotate(-65deg);
+}
+
+
+/* =========================================
+   12. BED
+========================================= */
+
+.bed {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 460px;
+    height: 225px;
+    z-index: 8;
+    transform: translateX(-50%);
+}
+
+.bed-headboard {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    width: 420px;
+    height: 100px;
+    border-radius: 18px 18px 0 0;
+    background: #a77759;
+    border: 8px solid #825b41;
+}
+
+.bed-mattress {
+    position: absolute;
+    top: 85px;
+    left: 10px;
+    width: 440px;
+    height: 100px;
+    border-radius: 20px 20px 8px 8px;
+    background: #f0e4d1;
+
+    box-shadow: 0 8px 12px rgba(50, 30, 20, 0.12);
+}
+
+.bed-pillows {
+    position: absolute;
+    top: 90px;
+    left: 55px;
+    display: flex;
+    gap: 15px;
+    z-index: 2;
+}
+
+.pillow {
+    width: 115px;
+    height: 55px;
+    border-radius: 15px;
+    background: #d8c4ac;
+    box-shadow: inset 0 0 8px rgba(90, 60, 40, 0.1);
+}
+
+.pillow-two {
+    background: #c5b9a3;
+}
+
+.bed-blanket {
+    position: absolute;
+    top: 135px;
+    left: 12px;
+    width: 435px;
+    height: 65px;
+    z-index: 3;
+    border-radius: 15px 15px 8px 8px;
+    background: #9caa91;
+}
+
+.bed-frame {
+    position: absolute;
+    bottom: 0;
+    left: 25px;
+    width: 410px;
+    height: 35px;
+    background: #80583e;
+    border-radius: 0 0 8px 8px;
+}
+
+
+/* =========================================
+   13. BEDSIDE TABLE
+========================================= */
+
+.bedside-table {
+    position: absolute;
+    right: 285px;
+    bottom: 75px;
+    width: 85px;
+    height: 115px;
+    z-index: 9;
+}
+
+.table-top {
+    position: absolute;
+    top: 65px;
+    width: 100%;
+    height: 12px;
+    border-radius: 3px;
+    background: #80583e;
+}
+
+.table-body {
+    position: absolute;
+    top: 77px;
+    left: 7px;
+    width: 70px;
+    height: 38px;
+    background: #a87959;
+    border-radius: 0 0 5px 5px;
+}
+
+.table-lamp {
+    position: absolute;
+    top: -5px;
+    left: 18px;
+    width: 50px;
+    height: 75px;
+    z-index: 2;
+}
+
+.lamp-shade {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 48px;
+    height: 35px;
+    background: #e8c99d;
+    clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+
+    transition:
+        background 1.5s ease,
+        box-shadow 1.5s ease;
+}
+
+.lamp-neck {
+    position: absolute;
+    top: 33px;
+    left: 21px;
+    width: 7px;
+    height: 23px;
+    background: #a77a52;
+}
+
+.lamp-base {
+    position: absolute;
+    bottom: 0;
+    left: 12px;
+    width: 30px;
+    height: 7px;
+    border-radius: 50%;
+    background: #a77a52;
+}
+
+
+/* =========================================
+   14. FLOOR
+========================================= */
+
+.room-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 105px;
+    z-index: 7;
+
+    background: repeating-linear-gradient(
+        0deg,
+        #a77a56 0px,
+        #a77a56 28px,
+        #966b4c 29px,
+        #966b4c 31px
+    );
+
+    box-shadow: inset 0 8px 15px rgba(60, 35, 20, 0.12);
+}
+
+
+/* =========================================
+   15. FLOOR RUG
+========================================= */
+
+.floor-rug {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    width: 520px;
+    height: 55px;
+    z-index: 8;
+    border-radius: 50%;
+    background: #d5bda0;
+    opacity: 0.8;
+    transform: translateX(-50%);
+}
+
+
+/* =========================================
+   16. ROOM LIGHTING
+========================================= */
+
+.room-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle at 70% 65%,
+        rgba(255, 188, 103, 0.12),
+        transparent 45%
+    );
+
+    transition: background 1.5s ease;
+}
+
+
+/* =========================================
+   17. INTRODUCTION
+========================================= */
+
+.sanctuary-intro {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.intro-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #9b795f;
+    margin-bottom: 8px;
+}
+
+.sanctuary-intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 400;
+    color: #684d3c;
+}
+
+.intro-description {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #94765f;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   18. ATMOSPHERE CONTROLS
+========================================= */
+
+.atmosphere-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: fit-content;
+    margin: 30px auto 0;
+    padding: 10px;
+
+    background: rgba(255, 250, 241, 0.75);
+    border: 1px solid rgba(139, 96, 72, 0.18);
+    border-radius: 50px;
+
+    box-shadow:
+        0 8px 25px rgba(83, 57, 39, 0.10),
+        inset 0 1px 3px rgba(255, 255, 255, 0.8);
+
+    backdrop-filter: blur(12px);
+}
+
+.atmosphere-button {
+    min-width: 105px;
+    padding: 12px 20px;
+
+    border: 1px solid transparent;
+    border-radius: 35px;
+
+    background: transparent;
+    color: #876b54;
+
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.35s ease,
+        color 0.35s ease,
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.atmosphere-button:hover {
+    transform: translateY(-2px);
+    background: rgba(171, 135, 103, 0.12);
+}
+
+.atmosphere-button.active {
+    background: #85654d;
+    color: #fff8ec;
+
+    box-shadow:
+        0 4px 12px rgba(91, 62, 42, 0.2);
+}
+
+.atmosphere-button:focus-visible {
+    outline: 2px solid #a77b59;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   19. NAVIGATION
+========================================= */
+
+.sanctuary-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 30px;
+    padding: 10px 18px;
+
+    background: rgba(255, 250, 241, 0.75);
+    border: 1px solid rgba(139, 96, 72, 0.2);
+    border-radius: 50px;
+
+    box-shadow: 0 6px 20px rgba(83, 57, 39, 0.08);
+
+    backdrop-filter: blur(12px);
+}
+
+.sanctuary-navigation a {
+    display: inline-block;
+    padding: 10px 20px;
+
+    color: #876b54;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+
+    border-radius: 30px;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.sanctuary-navigation a:hover {
+    background: rgba(171, 135, 103, 0.15);
+    color: #604333;
+    transform: translateY(-2px);
+}
+
+.sanctuary-navigation a.current-page {
+    background: #85654d;
+    color: #fff8ec;
+
+    box-shadow: 0 4px 12px rgba(91, 62, 42, 0.18);
+}
+
+.sanctuary-navigation a:focus-visible {
+    outline: 2px solid #a77b59;
+    outline-offset: 4px;
+}
+
+.sanctuary-navigation span {
+    color: #c2a58a;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   20. DAY ATMOSPHERE
+========================================= */
+
+body.day-mode {
+    background: #e8d9c6;
+}
+
+.day-mode .window-sky {
+    background: linear-gradient(
+        to bottom,
+        #80c5ed 0%,
+        #b9dded 55%,
+        #e8d9b5 100%
+    );
+}
+
+.day-mode .sun {
+    opacity: 1;
+    top: 35px;
+    right: 45px;
+    transform: translateY(0);
+}
+
+.day-mode .moon {
+    opacity: 0;
+}
+
+.day-mode .stars {
+    opacity: 0;
+}
+
+.day-mode .cloud {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.day-mode .distant-hills {
+    background: #829d78;
+}
+
+
+/* =========================================
+   21. SUNSET ATMOSPHERE
+========================================= */
+
+body.sunset-mode {
+    background: #c99a86;
+    transition: background 1.5s ease;
+}
+
+.sunset-mode .room-wall {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.06),
+            transparent 25%,
+            transparent 75%,
+            rgba(100, 45, 35, 0.12)
+        ),
+        #cba58f;
+}
+
+.sunset-mode .window-sky {
+    background: linear-gradient(
+        to bottom,
+        #675b91 0%,
+        #b17a91 35%,
+        #ed987d 68%,
+        #f7c18b 100%
+    );
+}
+
+.sunset-mode .sun {
+    opacity: 1;
+    top: 145px;
+    right: 115px;
+    background: #ffbd79;
+    box-shadow:
+        0 0 25px rgba(255, 174, 102, 0.8),
+        0 0 55px rgba(255, 135, 92, 0.5);
+}
+
+.sunset-mode .moon {
+    opacity: 0;
+}
+
+.sunset-mode .stars {
+    opacity: 0.25;
+}
+
+.sunset-mode .cloud {
+    background: rgba(245, 175, 155, 0.65);
+}
+
+.sunset-mode .distant-hills {
+    background: #795c70;
+}
+
+.sunset-mode .room-glow {
+    background: radial-gradient(
+        circle at 50% 35%,
+        rgba(255, 157, 107, 0.25),
+        transparent 65%
+    );
+}
+
+
+/* =========================================
+   22. NIGHT ATMOSPHERE
+========================================= */
+
+body.night-mode {
+    background: #252b3c;
+    transition: background 1.5s ease;
+}
+
+.night-mode .room-wall {
+    background: #8b796f;
+}
+
+.night-mode .window-sky {
+    background: linear-gradient(
+        to bottom,
+        #101b38 0%,
+        #253452 65%,
+        #46506b 100%
+    );
+}
+
+.night-mode .sun {
+    opacity: 0;
+}
+
+.night-mode .moon {
+    opacity: 1;
+}
+
+.night-mode .stars {
+    opacity: 1;
+}
+
+.night-mode .cloud {
+    opacity: 0.12;
+}
+
+.night-mode .distant-hills {
+    background: #34463f;
+}
+
+.night-mode .room-glow {
+    background: radial-gradient(
+        circle at 70% 65%,
+        rgba(255, 167, 85, 0.2),
+        transparent 50%
+    );
+}
+
+
+/* =========================================
+   23. ATMOSPHERE TRANSITIONS
+========================================= */
+
+.window-sky,
+.distant-hills,
+.room-wall,
+.room-glow,
+body {
+    transition: background 1.5s ease;
+}
+
+
+/* =========================================
+   24. THE UNSPOKEN WORDS
+   WRITING CORNER
+========================================= */
+
+.writing-corner {
+    position: absolute;
+    left: 240px;
+    bottom: 65px;
+    width: 220px;
+    height: 175px;
+    z-index: 11;
+}
+
+
+/* =========================================
+   WRITING DESK
+========================================= */
+
+.writing-desk {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    width: 180px;
+    height: 115px;
+}
+
+.desk-top {
+    position: absolute;
+    top: 0;
+    left: -10px;
+    width: 200px;
+    height: 15px;
+    border-radius: 4px;
+
+    background: linear-gradient(
+        to bottom,
+        #bd9169,
+        #805638
+    );
+
+    box-shadow: 0 5px 8px rgba(50, 30, 20, 0.2);
+}
+
+.desk-drawer {
+    position: absolute;
+    top: 15px;
+    left: 10px;
+    width: 160px;
+    height: 35px;
+    background: #9a6b49;
+    border: 2px solid #795034;
+    border-radius: 0 0 4px 4px;
+}
+
+.desk-drawer::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 72px;
+    width: 16px;
+    height: 4px;
+    border-radius: 5px;
+    background: #e1bd8c;
+}
+
+.desk-leg {
+    position: absolute;
+    top: 50px;
+    width: 12px;
+    height: 65px;
+    background: #795034;
+    border-radius: 0 0 3px 3px;
+}
+
+.desk-leg-left {
+    left: 15px;
+}
+
+.desk-leg-right {
+    right: 15px;
+}
+
+
+/* =========================================
+   WRITING PAPER
+========================================= */
+
+.writing-paper {
+    position: absolute;
+    top: -22px;
+    left: 25px;
+    width: 90px;
+    height: 112px;
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    padding: 12px 9px;
+
+    border: none;
+    border-radius: 2px;
+
+    background: #fff8e9;
+    color: #806b57;
+
+    box-shadow: 2px 4px 9px rgba(40, 25, 15, 0.2);
+
+    transform: rotate(-4deg);
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.writing-paper:hover {
+    transform: rotate(0deg) translateY(-5px);
+    box-shadow: 3px 9px 15px rgba(40, 25, 15, 0.2);
+}
+
+.paper-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 10px;
+    font-style: italic;
+    color: #8d6c51;
+}
+
+.paper-line {
+    width: 100%;
+    height: 1px;
+    background: #d9cbb6;
+}
+
+.paper-line.short {
+    width: 65%;
+}
+
+.paper-prompt {
+    margin-top: auto;
+    font-family: 'Playfair Display', serif;
+    font-size: 8px;
+    font-style: italic;
+    color: #b18b6d;
+}
+
+
+/* =========================================
+   WRITING PEN
+========================================= */
+
+.writing-pen {
+    position: absolute;
+    top: 25px;
+    right: 12px;
+    width: 5px;
+    height: 58px;
+
+    border-radius: 5px;
+
+    background: linear-gradient(
+        to right,
+        #443b38,
+        #89766a,
+        #443b38
+    );
+
+    transform: rotate(35deg);
+}
+
+.writing-pen::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 5px;
+    height: 9px;
+    border-radius: 3px;
+    background: #c6a16c;
+}
+
+
+/* =========================================
+   FLOWER VASE
+========================================= */
+
+.desk-vase {
+    position: absolute;
+    top: -28px;
+    right: -2px;
+    width: 24px;
+    height: 30px;
+    border-radius: 5px 5px 10px 10px;
+    background: #d9bba0;
+    z-index: 4;
+}
+
+.vase-flower {
+    position: absolute;
+    top: -14px;
+    left: 5px;
+    font-size: 18px;
+    color: #d58c91;
+}
+
+
+/* =========================================
+   WOODEN CHAIR
+========================================= */
+
+.writing-chair {
+    position: absolute;
+    top: 105px;
+    left: 55px;
+    width: 75px;
+    height: 75px;
+    z-index: 5;
+}
+
+.chair-back {
+    position: absolute;
+    top: 0;
+    left: 12px;
+    width: 48px;
+    height: 48px;
+
+    border: 7px solid #805638;
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+
+    background: #a87955;
+}
+
+.chair-seat {
+    position: absolute;
+    top: 43px;
+    left: 3px;
+    width: 68px;
+    height: 12px;
+    border-radius: 4px;
+    background: #bd9169;
+}
+
+.chair-leg {
+    position: absolute;
+    top: 53px;
+    width: 9px;
+    height: 25px;
+    background: #795034;
+}
+
+.chair-leg-left {
+    left: 10px;
+}
+
+.chair-leg-right {
+    right: 10px;
+}
+
+
+/* =========================================
+   25. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .room-wall {
+        height: 500px;
+    }
+
+    .bookshelf {
+        left: 15px;
+        transform: scale(0.8);
+        transform-origin: bottom left;
+    }
+
+    .fireplace {
+        right: 15px;
+        transform: scale(0.8);
+        transform-origin: bottom right;
+    }
+
+    .bedside-table {
+        display: none;
+    }
+
+    .indoor-plant {
+        left: 190px;
+        transform: scale(0.8);
+        transform-origin: bottom left;
+    }
+
+    .bed {
+        transform: translateX(-50%) scale(0.8);
+        transform-origin: bottom center;
+    }
+
+    .window-area {
+        transform: translateX(-50%) scale(0.85);
+    }
+
+    .wall-clock {
+        right: 20px;
+        transform: scale(0.8);
+    }
+
+    .writing-corner {
+        left: 125px;
+        bottom: 55px;
+        transform: scale(0.72);
+        transform-origin: bottom left;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .sanctuary {
+        padding: 15px 10px 25px;
+    }
+
+    .room-wall {
+        height: 430px;
+        border-width: 7px;
+    }
+
+    .window-area {
+        top: 35px;
+        transform: translateX(-50%) scale(0.72);
+    }
+
+    .bookshelf {
+        left: 5px;
+        bottom: 110px;
+        transform: scale(0.62);
+        transform-origin: bottom left;
+    }
+
+    .fireplace {
+        right: 0;
+        bottom: 95px;
+        transform: scale(0.62);
+        transform-origin: bottom right;
+    }
+
+    .indoor-plant {
+        display: none;
+    }
+
+    .bed {
+        left: 70%;
+        transform: translateX(-50%) scale(0.48);
+        transform-origin: bottom center;
+    }
+
+    .writing-corner {
+        left: 8px;
+        bottom: 45px;
+        transform: scale(0.55);
+        transform-origin: bottom left;
+        z-index: 12;
+    }
+
+    .atmosphere-controls {
+        gap: 3px;
+        padding: 6px;
+    }
+
+    .atmosphere-button {
+        min-width: 0;
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .sanctuary-navigation {
+        gap: 3px;
+        padding: 7px;
+    }
+
+    .sanctuary-navigation a {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================
+   26. ACCESSIBILITY
+========================================= */
+
+.writing-paper:focus-visible {
+    outline: 3px solid #a77b59;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .writing-paper,
+    .atmosphere-button,
+    .sanctuary-navigation a,
+    .flame {
+        transition: none;
+        animation: none;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   THE UNSPOKEN WORDS
+   WRITING MODAL
+========================================= */
+
+.writing-modal[hidden] {
+    display: none !important;
+}
+
+.writing-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.writing-modal-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(25, 20, 25, 0.65);
+    backdrop-filter: blur(5px);
+}
+
+.writing-modal-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 40px 35px;
+
+    background: #fffaf1;
+    border: 1px solid #e8d8c5;
+    border-radius: 15px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+    animation: writingModalAppear 0.35s ease;
+}
+
+@keyframes writingModalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.writing-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+
+    border: none;
+    background: none;
+
+    font-size: 28px;
+    color: #947b68;
+
+    cursor: pointer;
+}
+
+.writing-modal-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.writing-modal-icon {
+    font-size: 30px;
+    color: #b58b72;
+}
+
+.writing-modal-label {
+    margin-top: 12px;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #a58a72;
+}
+
+.writing-modal-header h2 {
+    margin: 12px 0;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #735b4b;
+}
+
+.writing-modal-description {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #9a8675;
+}
+
+#writing-form label {
+    display: block;
+    margin-bottom: 10px;
+
+    font-size: 13px;
+    color: #806b57;
+}
+
+#visitor-message {
+    width: 100%;
+    min-height: 180px;
+
+    padding: 18px;
+
+    resize: vertical;
+
+    border: 1px solid #e5d5c3;
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #fffdf8;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #735b4b;
+
+    transition: border-color 0.3s ease;
+}
+
+#visitor-message:focus {
+    border-color: #b58b72;
+}
+
+#visitor-message::placeholder {
+    color: #c1ad9b;
+}
+
+.writing-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.writing-character-count {
+    font-size: 11px;
+    color: #aa9581;
+}
+
+.writing-submit-button {
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #96745d;
+    color: white;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.writing-submit-button:hover {
+    background: #795b48;
+    transform: translateY(-2px);
+}
+
+.writing-feedback {
+    margin-top: 18px;
+    padding: 12px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.writing-feedback.success {
+    background: #edf4e9;
+    color: #617b57;
+}
+
+.writing-feedback.error {
+    background: #f8e9e5;
+    color: #a45e53;
+}
+
+.writing-modal-note {
+    margin-top: 25px;
+
+    text-align: center;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-style: italic;
+    color: #b49a83;
+}
+
+@media (max-width: 480px) {
+
+    .writing-modal-content {
+        padding: 35px 22px;
+    }
+
+    .writing-modal-header h2 {
+        font-size: 24px;
+    }
+
+    .writing-modal-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .writing-submit-button {
+        width: 100%;
+    }
+
+}

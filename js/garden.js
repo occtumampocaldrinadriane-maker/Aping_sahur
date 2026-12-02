@@ -22,7 +22,16 @@ const sunsetButton = document.getElementById('sunset-button');
 
 
 // =========================================
-// 2. INTERACTIVE FLOWER MESSAGES
+// 2. MOBILE PERFORMANCE SETTINGS
+// =========================================
+
+// Detect smaller screens
+
+const isSmallScreen = window.matchMedia('(max-width: 600px)').matches;
+
+
+// =========================================
+// 3. INTERACTIVE FLOWER MESSAGES
 // =========================================
 
 const flowerMessages = [
@@ -60,7 +69,7 @@ document.addEventListener('click', function () {
 
 
 // =========================================
-// 3. FLOWER COLORS
+// 4. FLOWER COLORS
 // =========================================
 
 const flowerColors = [
@@ -77,7 +86,7 @@ const flowerColors = [
 
 
 // =========================================
-// 4. CREATE FLOWER HEAD
+// 5. CREATE FLOWER HEAD
 // =========================================
 
 function createFlowerHead(flower, variety, color) {
@@ -134,30 +143,35 @@ function createFlowerHead(flower, variety, color) {
 
 
 // =========================================
-// CREATE FLOWER SPARKLES
+// 6. CREATE FLOWER SPARKLES
 // =========================================
 
 function createFlowerSparkles(flower) {
 
-    // Add temporary glow
+    // Add temporary flower glow
+
     flower.classList.add('flower-glow');
 
     // Create sparkle particles
+
     for (let i = 0; i < 8; i++) {
 
         const sparkle = document.createElement('span');
 
         sparkle.classList.add('flower-sparkle');
 
-        // Random position around the flower
+        // Random position
+
         sparkle.style.left = `${20 + Math.random() * 60}%`;
 
         sparkle.style.top = `${10 + Math.random() * 70}%`;
 
         // Random animation delay
+
         sparkle.style.animationDelay = `${Math.random() * 0.3}s`;
 
-        // Slightly different sizes
+        // Random sparkle size
+
         const size = Math.random() * 5 + 4;
 
         sparkle.style.width = `${size}px`;
@@ -167,6 +181,7 @@ function createFlowerSparkles(flower) {
         flower.appendChild(sparkle);
 
         // Remove sparkle after animation
+
         sparkle.addEventListener('animationend', function () {
 
             sparkle.remove();
@@ -175,7 +190,8 @@ function createFlowerSparkles(flower) {
 
     }
 
-    // Remove glow after a short time
+    // Remove glow after animation
+
     setTimeout(function () {
 
         flower.classList.remove('flower-glow');
@@ -185,10 +201,8 @@ function createFlowerSparkles(flower) {
 }
 
 
-
-
 // =========================================
-// 5. CREATE INDIVIDUAL FLOWERS
+// 7. CREATE INDIVIDUAL FLOWERS
 // =========================================
 
 function createFlower(index, totalFlowers) {
@@ -259,7 +273,6 @@ function createFlower(index, totalFlowers) {
 
     const swayDuration = Math.random() * 2 + 3;
 
-    // Flowers bloom at different times
     const bloomDelay = Math.random() * 5;
 
     const delay = Math.random() * -5;
@@ -335,26 +348,27 @@ function createFlower(index, totalFlowers) {
     flower.setAttribute('tabindex', '0');
 
 
-   function showFlowerMessage(event) {
+    function showFlowerMessage(event) {
 
-    event.stopPropagation();
+        event.stopPropagation();
 
-    // Create magical sparkles
-    createFlowerSparkles(flower);
+        // Create magical sparkles
 
-    // Select a random flower message
-    const randomMessage = flowerMessages[
-        Math.floor(Math.random() * flowerMessages.length)
-    ];
+        createFlowerSparkles(flower);
 
-    // Display the message
-    flowerMessage.textContent = randomMessage;
+        // Select a random message
 
-    flowerMessage.classList.add('show');
+        const randomMessage = flowerMessages[
+            Math.floor(Math.random() * flowerMessages.length)
+        ];
 
-}
+        // Display message
 
+        flowerMessage.textContent = randomMessage;
 
+        flowerMessage.classList.add('show');
+
+    }
 
 
     flower.addEventListener('click', showFlowerMessage);
@@ -380,7 +394,7 @@ function createFlower(index, totalFlowers) {
 
 
 // =========================================
-// 6. CREATE FLOWER FIELD
+// 8. CREATE FLOWER FIELD
 // =========================================
 
 function createFlowers() {
@@ -389,7 +403,9 @@ function createFlowers() {
 
     flowerLayer.innerHTML = '';
 
-    const numberOfFlowers = 100;
+    // Fewer flowers on smaller screens
+
+    const numberOfFlowers = isSmallScreen ? 70 : 100;
 
     for (let i = 0; i < numberOfFlowers; i++) {
 
@@ -403,7 +419,7 @@ createFlowers();
 
 
 // =========================================
-// 7. CREATE BUTTERFLIES
+// 9. CREATE BUTTERFLIES
 // =========================================
 
 function createButterflies() {
@@ -412,7 +428,9 @@ function createButterflies() {
 
     butterflyLayer.innerHTML = '';
 
-    const numberOfButterflies = 7;
+    // Fewer butterflies on smaller screens
+
+    const numberOfButterflies = isSmallScreen ? 4 : 7;
 
     for (let i = 0; i < numberOfButterflies; i++) {
 
@@ -452,7 +470,7 @@ createButterflies();
 
 
 // =========================================
-// 8. CREATE STARS
+// 10. CREATE STARS
 // =========================================
 
 function createStars() {
@@ -461,7 +479,9 @@ function createStars() {
 
     starsLayer.innerHTML = '';
 
-    const numberOfStars = 90;
+    // Fewer stars on smaller screens
+
+    const numberOfStars = isSmallScreen ? 45 : 90;
 
     for (let i = 0; i < numberOfStars; i++) {
 
@@ -491,7 +511,7 @@ createStars();
 
 
 // =========================================
-// 9. CREATE FIREFLIES
+// 11. CREATE FIREFLIES
 // =========================================
 
 function createFireflies() {
@@ -500,7 +520,9 @@ function createFireflies() {
 
     firefliesLayer.innerHTML = '';
 
-    const numberOfFireflies = 20;
+    // Fewer fireflies on smaller screens
+
+    const numberOfFireflies = isSmallScreen ? 10 : 20;
 
     for (let i = 0; i < numberOfFireflies; i++) {
 
@@ -558,7 +580,7 @@ createFireflies();
 
 
 // =========================================
-// 10. CREATE SHOOTING STARS
+// 12. CREATE SHOOTING STARS
 // =========================================
 
 function createShootingStar() {
@@ -610,7 +632,7 @@ function createShootingStar() {
 
 
 // =========================================
-// 11. SHOOTING STAR INTERVAL
+// 13. SHOOTING STAR INTERVAL
 // =========================================
 
 setInterval(function () {
@@ -625,7 +647,7 @@ setInterval(function () {
 
 
 // =========================================
-// 12. CHANGE ATMOSPHERE
+// 14. CHANGE ATMOSPHERE
 // =========================================
 
 function changeAtmosphere(mode) {
@@ -668,7 +690,7 @@ function changeAtmosphere(mode) {
 
 
 // =========================================
-// 13. DAY BUTTON
+// 15. DAY BUTTON
 // =========================================
 
 if (dayButton) {
@@ -683,7 +705,7 @@ if (dayButton) {
 
 
 // =========================================
-// 14. NIGHT BUTTON
+// 16. NIGHT BUTTON
 // =========================================
 
 if (nightButton) {
@@ -698,7 +720,7 @@ if (nightButton) {
 
 
 // =========================================
-// 15. SUNSET BUTTON
+// 17. SUNSET BUTTON
 // =========================================
 
 if (sunsetButton) {
@@ -713,10 +735,11 @@ if (sunsetButton) {
 
 
 // =========================================
-// 16. CONTINUOUS MUSIC PLAYER
+// 18. CONTINUOUS MUSIC PLAYER
 // =========================================
 
 const MUSIC_POSITION_KEY = 'bouquetMusicPosition';
+
 const MUSIC_PLAYING_KEY = 'bouquetMusicPlaying';
 
 let isLeavingPage = false;
@@ -727,6 +750,7 @@ let isLeavingPage = false;
 if (music) {
 
     const savedPosition = sessionStorage.getItem(MUSIC_POSITION_KEY);
+
     const wasPlaying = sessionStorage.getItem(MUSIC_PLAYING_KEY);
 
     if (savedPosition !== null) {
@@ -741,7 +765,10 @@ if (music) {
 
                 music.play().catch(error => {
 
-                    console.log('Browser requires interaction to resume music:', error);
+                    console.log(
+                        'Browser requires interaction to resume music:',
+                        error
+                    );
 
                 });
 
@@ -827,7 +854,10 @@ if (music) {
 
                 } catch (error) {
 
-                    console.error('Garden music could not play:', error);
+                    console.error(
+                        'Garden music could not play:',
+                        error
+                    );
 
                     musicButton.textContent = '♫ Music Error';
 
@@ -861,7 +891,10 @@ if (music) {
 
             if (!isLeavingPage) {
 
-                sessionStorage.setItem(MUSIC_PLAYING_KEY, 'false');
+                sessionStorage.setItem(
+                    MUSIC_PLAYING_KEY,
+                    'false'
+                );
 
             }
 
@@ -873,7 +906,7 @@ if (music) {
 
 
 // =========================================
-// 17. INITIAL ATMOSPHERE
+// 19. INITIAL ATMOSPHERE
 // =========================================
 
 changeAtmosphere('day');
