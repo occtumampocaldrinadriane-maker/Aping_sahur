@@ -1,4 +1,3 @@
-
 // =========================================
 // A LITTLE FLOWER GARDEN
 // =========================================
@@ -27,6 +26,13 @@ const sunsetButton = document.getElementById('sunset-button');
 // =========================================
 
 const isSmallScreen = window.matchMedia('(max-width: 600px)').matches;
+
+// Mobile and desktop element counts
+
+const numberOfFlowers = isSmallScreen ? 25 : 50;
+const numberOfButterflies = isSmallScreen ? 3 : 7;
+const numberOfStars = isSmallScreen ? 20 : 40;
+const numberOfFireflies = isSmallScreen ? 5 : 20;
 
 
 // =========================================
@@ -333,12 +339,7 @@ function createFlower(index, totalFlowers) {
 
         event.stopPropagation();
 
-        // FLOWER SPARKLES
-
         createFlowerSparkles(flower);
-
-
-        // RANDOM FLOWER MESSAGE
 
         const randomMessage = flowerMessages[
             Math.floor(Math.random() * flowerMessages.length)
@@ -347,9 +348,6 @@ function createFlower(index, totalFlowers) {
         flowerMessage.textContent = randomMessage;
 
         flowerMessage.classList.add('show');
-
-
-        // MAKE WAGURI REACT
 
         showWaguriFlowerReaction();
 
@@ -388,8 +386,6 @@ function createFlowers() {
 
     flowerLayer.innerHTML = '';
 
-    const numberOfFlowers = isSmallScreen ? 70 : 100;
-
     for (let i = 0; i < numberOfFlowers; i++) {
 
         createFlower(i, numberOfFlowers);
@@ -410,8 +406,6 @@ function createButterflies() {
     if (!butterflyLayer) return;
 
     butterflyLayer.innerHTML = '';
-
-    const numberOfButterflies = isSmallScreen ? 4 : 7;
 
     for (let i = 0; i < numberOfButterflies; i++) {
 
@@ -468,8 +462,6 @@ function createStars() {
 
     starsLayer.innerHTML = '';
 
-    const numberOfStars = isSmallScreen ? 45 : 90;
-
     for (let i = 0; i < numberOfStars; i++) {
 
         const star = document.createElement('span');
@@ -506,8 +498,6 @@ function createFireflies() {
     if (!firefliesLayer) return;
 
     firefliesLayer.innerHTML = '';
-
-    const numberOfFireflies = isSmallScreen ? 10 : 20;
 
     for (let i = 0; i < numberOfFireflies; i++) {
 
@@ -1203,16 +1193,12 @@ function showWaguriMessage() {
 
 if (waguriButton && waguriMessage) {
 
-    // FIRST GREETING AFTER 1 SECOND
-
     setTimeout(() => {
 
         showWaguriMessage();
 
     }, 1000);
 
-
-    // NEW MESSAGE EVERY 5 SECONDS
 
     waguriTimer = setInterval(() => {
 
@@ -1375,29 +1361,15 @@ function showWaguriSpecialMessage(message, expression = 'happy') {
 
     if (!waguriButton || !waguriMessage) return;
 
-    // CANCEL PREVIOUS HIDE TIMER
-
     clearTimeout(waguriHideTimer);
-
-
-    // UPDATE MESSAGE
 
     waguriMessage.textContent = message;
 
-
-    // CHANGE EXPRESSION
-
     changeWaguriExpression(expression);
-
-
-    // SHOW MESSAGE
 
     waguriMessage.classList.add('show');
 
     waguriButton.setAttribute('aria-expanded', 'true');
-
-
-    // HIDE MESSAGE
 
     waguriHideTimer = setTimeout(() => {
 

@@ -1615,3 +1615,116 @@ if (!localStorage.getItem(WAGURI_FIRST_VISIT_KEY)) {
     }, 1500);
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ========================================
+// HOMEPAGE MUSIC PLAYER
+// ========================================
+
+const homeMusic = document.getElementById('background-music');
+const homeMusicButton = document.getElementById('music-button');
+
+if (homeMusic && homeMusicButton) {
+
+    // RESTORE PREVIOUS MUSIC POSITION
+    const savedHomePosition = sessionStorage.getItem(MUSIC_POSITION_KEY);
+    const savedHomePlaying = sessionStorage.getItem(MUSIC_PLAYING_KEY);
+
+    if (savedHomePosition !== null) {
+
+        homeMusic.addEventListener('loadedmetadata', function restoreHomeMusic() {
+
+            const position = Number(savedHomePosition);
+
+            if (Number.isFinite(position) && position >= 0) {
+                homeMusic.currentTime = position;
+            }
+
+            if (savedHomePlaying === 'true') {
+                homeMusic.play().catch(error => {
+                    console.log('Music requires user interaction:', error);
+                });
+            }
+
+        }, { once: true });
+
+    }
+
+    // SAVE MUSIC POSITION
+    homeMusic.addEventListener('timeupdate', function () {
+
+        sessionStorage.setItem(
+            MUSIC_POSITION_KEY,
+            homeMusic.currentTime
+        );
+
+    });
+
+    // PLAY / PAUSE BUTTON
+    homeMusicButton.addEventListener('click', async function () {
+
+        if (homeMusic.paused) {
+
+            try {
+                await homeMusic.play();
+            } catch (error) {
+                console.error('Homepage music error:', error);
+                homeMusicButton.textContent = '♫ Music Error';
+            }
+
+        } else {
+
+            homeMusic.pause();
+
+        }
+
+    });
+
+    // UPDATE BUTTON WHEN PLAYING
+    homeMusic.addEventListener('play', function () {
+
+        homeMusicButton.textContent = '♫ Pause Music';
+        homeMusicButton.classList.add('active');
+
+        sessionStorage.setItem(MUSIC_PLAYING_KEY, 'true');
+
+    });
+
+    // UPDATE BUTTON WHEN PAUSED
+    homeMusic.addEventListener('pause', function () {
+
+        homeMusicButton.textContent = '♫ Play Music';
+        homeMusicButton.classList.remove('active');
+
+        sessionStorage.setItem(MUSIC_PLAYING_KEY, 'false');
+
+    });
+
+    // SAVE STATE WHEN LEAVING HOMEPAGE
+    window.addEventListener('pagehide', function () {
+
+        sessionStorage.setItem(
+            MUSIC_POSITION_KEY,
+            homeMusic.currentTime
+        );
+
+        sessionStorage.setItem(
+            MUSIC_PLAYING_KEY,
+            String(!homeMusic.paused)
+        );
+
+    });
+
+}
