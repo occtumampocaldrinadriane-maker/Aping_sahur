@@ -23,22 +23,12 @@
 
     <div class="sky">
 
-        <!-- SUN -->
         <div class="sun"></div>
-
-        <!-- MOON -->
         <div class="moon"></div>
-
-        <!-- STARS -->
         <div class="stars" id="stars"></div>
-
-        <!-- NIGHT MODE SHOOTING STARS -->
         <div class="shooting-stars-layer" id="shooting-stars"></div>
-
-        <!-- NIGHT MODE FIREFLIES -->
         <div class="fireflies-layer" id="fireflies"></div>
 
-        <!-- CLOUDS -->
         <div class="cloud cloud-one"></div>
         <div class="cloud cloud-two"></div>
 
@@ -87,9 +77,7 @@
     ====================================== -->
 
     <audio id="garden-music" loop>
-
         <source src="./assets/music/samplemusic.mp3" type="audio/mpeg">
-
     </audio>
 
 
@@ -123,10 +111,8 @@
 
             <div class="grass-layer"></div>
 
-            <!-- FLOWERS -->
             <div class="flowers-layer" id="flowers-layer"></div>
 
-            <!-- BUTTERFLIES -->
             <div class="butterflies-layer" id="garden-butterflies"></div>
 
         </section>
@@ -143,6 +129,37 @@
         </footer>
 
     </main>
+
+
+    <!-- =====================================
+         WAGURI GARDEN COMPANION
+    ====================================== -->
+
+    <div class="waguri-companion">
+
+        <div class="waguri-message" id="waguri-message" aria-live="polite">
+            Welcome to our little garden. Let's enjoy the flowers together! ♡
+        </div>
+
+        <button
+            class="waguri-button"
+            id="waguri-button"
+            type="button"
+            aria-label="Talk to Waguri"
+            aria-expanded="false"
+        >
+
+<img
+    id="waguri-image"
+    src="./assets/images/waguri.gif"
+    alt="Waguri, your little garden companion"
+>
+
+        </button>
+
+        <span class="waguri-caption">Your little companion ♡</span>
+
+    </div>
 
 
     <!-- =====================================
